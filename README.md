@@ -1,4 +1,19 @@
-#  Robotics Project : Autonomous driving and VSLAM for Turtlebot3 
+# TurtleBot3 | Camera lane following and LiDAR navigation with ROS 2
+
+A TurtleBot3 follows lane markings, records its path on a LiDAR map and reuses the recorded route for navigation. The camera provides lateral guidance. Cartographer combines laser scans with odometry to build the map.
+
+[Track demonstration](GIF2.gif) · [Mapping demonstration](GIF3.gif) · [Robot software](src/) · [Recorded poses](pose_log.csv)
+
+## Explore the project
+
+| Task | Where to start |
+| --- | --- |
+| Inspect camera calibration and lane segmentation | [Camera and lane masks](image12.png) |
+| Track the robot in the map frame | [Pose logger](src/pose_logger/) |
+| Turn the recorded path into a navigation map | [Map processing](src/map_processing/) |
+| Inspect the occupancy grid | [Map metadata](road_map.yaml) and [map image](road_map.pgm) |
+
+## Project team
 
 * **Authors:**
 
@@ -605,7 +620,7 @@ This results in a clean binary occupancy grid containing exclusively the navigab
 #### Command used:
 
 ```bash
-python3 get_pgm_&_yaml.py
+python3 'get_pgm_&_yaml.py'
 ```
 
 This step produces:
@@ -654,13 +669,13 @@ Polynomial fitting of both yellow and white lane boundaries was consistently ach
 
 ![image-12.png](image12.png)
 
-### 4.3. TB3 Autonumus Lane Following 
+### 4.3. TurtleBot3 lane following 
 
 The integrated system successfully demonstrates the full cycle: The robot maintained stable lateral positioning and successfully handled curves and straight segments.
 
 This result validates the closed-loop interaction between vision-based perception and motion control.
 
-![ezgif-23b89f4e84a28a61.gif](GIF1.gif)
+[Watch the lane-following demonstration](video2.gif)
 
 ### 4.4. SLAM and Autonomous Navigation
 LiDAR-based SLAM was used not only to generate a global occupancy grid map, but also as the reference framework for the entire navigation pipeline. While the robot explored the track, Cartographer simultaneously estimated its pose and constructed a 2D map in the `map` frame, clearly representing track borders and obstacles.
@@ -668,12 +683,12 @@ LiDAR-based SLAM was used not only to generate a global occupancy grid map, but 
 During this exploration phase, a custom pose logging mechanism recorded the robot’s position and orientation in the map frame. The logged trajectory was then post-processed and projected onto the SLAM map, allowing the driven road to be explicitly reconstructed. Through a sequence of map processing steps—trajectory drawing, scaling, cropping, and road extraction—the original SLAM map was transformed into a road-focused navigation map.
 
 This approach effectively combines SLAM-based mapping with trajectory learning, enabling the robot to reuse its demonstrated path as a structured navigable corridor.
-![ezgif-205bdcbb03f7c65b.gif](GIF2.gif)
+![TurtleBot3 on the test track](GIF2.gif)
 
 ### 4.5. Pose estimation and Navigation
 The final navigation results demonstrate a functional proof of concept rather than a fully optimized system. Pose estimation based on TF transformations provided sufficiently accurate localization to allow the robot to follow the learned road map and reach user-defined goal positions.
 
-![ezgif-1f3cc93b721023df.gif](GIF3.gif)
+![Mapping the track in ROS 2](GIF3.gif)
 
 ![Vidéo sans titre ‐ Réalisée avec Clipchamp.gif](video2.gif)
 
